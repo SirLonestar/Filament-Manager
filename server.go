@@ -37,6 +37,9 @@ import (
 //go:embed web
 var webFiles embed.FS
 
+//go:embed LICENSE.md
+var license []byte
+
 var (
 	colorPattern = regexp.MustCompile(`^#[0-9A-F]{6}([0-9A-F]{2})?$`)
 	uidPattern   = regexp.MustCompile(`^E0[0-9A-F]{14}$`)
@@ -228,6 +231,10 @@ func (a *App) Handler() http.Handler {
 	mux := http.NewServeMux()
 	files, _ := fs.Sub(webFiles, "web")
 	mux.Handle("GET /", http.FileServerFS(files))
+	mux.HandleFunc("GET /license.txt", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Write(license)
+	})
 	mux.HandleFunc("GET /api/ping", func(w http.ResponseWriter, r *http.Request) {
 		a.mu.Lock()
 		a.windows.asked = time.Now()

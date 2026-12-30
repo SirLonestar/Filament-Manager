@@ -159,6 +159,7 @@ function render() {
   if (!settingsDirty) setTheme(state.settings.theme);
   renderNotice();
   renderUpdate();
+  $('#version').textContent = `Version ${state.version}`;
   for (const b of document.querySelectorAll('nav button')) b.dataset.view === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   const parts = [];
   if (state.scanner.connected) parts.push('Farbscanner bereit');
@@ -839,7 +840,7 @@ function settingsPage() {
   return [h('h2', {}, 'Einstellungen'), tabs, h('section', { className: 'panel', id: 'station', 'data-tab': 'station' }), form,
     h('section', { className: 'panel', 'data-tab': 'general' }, h('h3', {}, 'Daten'), h('p', { className: 'muted' }, 'Gespeichert in ', h('code', {}, state.data_dir)),
       h('div', { className: 'row' }, h('a', { className: 'button', href: '/api/export.csv', download: 'filamente.csv' }, 'Als CSV exportieren'),
-        h('button', { onclick: act(async () => { await api('POST', 'quit'); events.close(); document.body.replaceChildren(h('main', {}, h('p', {}, 'Der Filament-Manager ist beendet. Du kannst dieses Fenster schließen.'))); }) }, 'Programm beenden'), h('span', { className: 'push muted small' }, `Version ${state.version} · `, h('a', { href: 'licenses.txt', target: '_blank' }, 'Lizenzen')))),
+        h('button', { onclick: act(async () => { await api('POST', 'quit'); events.close(); document.body.replaceChildren(h('main', {}, h('p', {}, 'Der Filament-Manager ist beendet. Du kannst dieses Fenster schließen.'))); }) }, 'Programm beenden'))),
     h('div', { className: 'row' }, h('button', { className: 'primary', type: 'submit', 'form': 'settings' }, 'Einstellungen speichern'), h('span', { id: 'unsaved', className: 'muted', role: 'status', hidden: true }, 'Es gibt ungespeicherte Änderungen.'))];
 }
 

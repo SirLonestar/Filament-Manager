@@ -45,4 +45,4 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           gh release create "$TAG" dist/FilamentManager-Windows.zip \
-            --target "$GITHUB_SHA" --title "Filament-Manager ${TAG#v}" --generate-notes
+            --target "$GITHUB_SHA" --title "Filament-Manager ${TAG#v}" --generate-notes --latest

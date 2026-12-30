@@ -131,7 +131,7 @@ The material list and field names come from OpenPrintTag by Prusa Research (MIT,
 
 Filament-Manager is available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). In short: anyone may use, change and share it privately and for other noncommercial purposes. Commercial use is not allowed, and that includes selling and renting. The license text itself is what counts. This is not an open source license, but the source code is available.
 
-The libraries it uses are covered by their own licenses, collected in [`web/licenses.txt`](web/licenses.txt) and in the program under „Einstellungen“, „Allgemein“, „Lizenzen“ (Licenses).
+The libraries it uses are covered by their own licenses, collected in [`web/licenses.txt`](web/licenses.txt) and in the program at the bottom of the window under „Lizenzen der Bibliotheken“ (Library licenses). The version, the link to GitHub and the license of the program („Lizenz“) are there too.
 
 ## Glossary of the German interface
 
