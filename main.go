@@ -15,7 +15,7 @@ import (
 )
 
 // A variable only so that a test can build other versions.
-var version = "0.6.0"
+var version = "0.6.1"
 
 func main() {
 	addr := flag.String("addr", "127.0.0.1:8770", "Adresse der Oberfläche, nur auf diesem Rechner")

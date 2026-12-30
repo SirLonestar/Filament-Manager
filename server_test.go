@@ -348,3 +348,18 @@ func TestFlash(t *testing.T) {
 		t.Fatal(st)
 	}
 }
+
+func TestLicenses(t *testing.T) {
+	c := start(t)
+	for path, want := range map[string]string{"/license.txt": "PolyForm Noncommercial License 1.0.0", "/licenses.txt": "modernc.org/sqlite"} {
+		r, err := http.Get(c.srv.URL + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, _ := io.ReadAll(r.Body)
+		r.Body.Close()
+		if r.Header.Get("Content-Type") != "text/plain; charset=utf-8" || !strings.Contains(string(raw), want) {
+			t.Error(path, r.StatusCode, r.Header)
+		}
+	}
+}
