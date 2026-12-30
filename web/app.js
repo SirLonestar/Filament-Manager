@@ -111,6 +111,27 @@ function renderNotice() {
       h('button', { onclick: () => { localStorage.setItem(key(p), '1'); renderNotice(); } }, 'Nein')))] : []);
 }
 
+// Offers a new version until it is installed or put off.
+let updateShown = '';
+function renderUpdate() {
+  const r = state.release, now = r && localStorage.getItem('later') !== r.version ? r.version : '';
+  if (now === updateShown) return;
+  updateShown = now;
+  $('#update').replaceChildren(...now ? [h('div', { className: 'panel' },
+    h('p', {}, h('b', {}, `Version ${r.version} ist verfügbar.`), ` Du benutzt ${state.version}. `, h('a', { href: r.page, target: '_blank', rel: 'noopener' }, 'Was ist neu?')),
+    h('div', { className: 'row' }, updateButton(r), h('button', { onclick: () => { localStorage.setItem('later', r.version); renderUpdate(); } }, 'Später')))] : []);
+}
+const updateButton = r => r.install
+  ? h('button', { className: 'primary', type: 'button', onclick: act(installUpdate, 'Lade herunter …') }, 'Jetzt aktualisieren')
+  : h('a', { className: 'button', href: r.page, target: '_blank', rel: 'noopener' }, 'Zum Download');
+
+async function installUpdate() {
+  if (settingsDirty) throw new Error('Bitte zuerst die geänderten Einstellungen speichern.');
+  await api('POST', 'update/install');
+  // The page loads itself again as soon as the new version answers, see load().
+  $('#update').replaceChildren(h('div', { className: 'panel' }, h('p', {}, 'Das Update ist eingespielt. Der Filament-Manager startet neu …')));
+}
+
 // --- pages -----------------------------------------------------------------------------------
 
 // The settings are one form on several tabs, so changes on all of them are saved together.
@@ -137,6 +158,7 @@ function setDirty(dirty) {
 function render() {
   if (!settingsDirty) setTheme(state.settings.theme);
   renderNotice();
+  renderUpdate();
   for (const b of document.querySelectorAll('nav button')) b.dataset.view === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   const parts = [];
   if (state.scanner.connected) parts.push('Farbscanner bereit');
@@ -798,6 +820,13 @@ function settingsPage() {
     h('section', { className: 'panel' }, h('h3', {}, 'Andere Waagen und Spulenhalter im Netzwerk'), check('network', 'Geräte im Heimnetz dürfen Gewicht und Tags melden'),
       state.network_error && h('p', { className: 'bad' }, state.network_error),
       st.network && h('dl', { className: 'facts' }, h('dt', {}, 'Adresse'), h('dd', {}, state.addresses.map(a => h('div', {}, h('code', {}, a)))), h('dt', {}, 'Geräteschlüssel'), h('dd', {}, h('code', {}, st.device_token)))),
+    h('section', { className: 'panel' }, h('h3', {}, 'Updates'), check('update_check', 'Beim Start und einmal am Tag auf GitHub nach einer neuen Version suchen'),
+      h('p', { className: 'small muted' }, 'Heruntergeladen wird erst, wenn du auf „Jetzt aktualisieren“ klickst. Rollen und Einstellungen bleiben erhalten.'),
+      h('div', { className: 'row' }, state.release ? updateButton(state.release) : h('button', { type: 'button', onclick: act(async () => {
+        const { release } = await api('POST', 'update/check');
+        localStorage.removeItem('later');
+        toast(release ? `Version ${release.version} ist verfügbar.` : 'Du benutzt die neueste Version.');
+      }, 'Suche …') }, 'Jetzt suchen'), h('span', { className: 'muted small' }, state.release ? `Version ${state.release.version} ist verfügbar.` : `Du benutzt Version ${state.version}.`))),
     h('section', { className: 'panel' }, h('h3', {}, 'Programm'), check('background', 'Im Hintergrund weiterlaufen, wenn das Fenster geschlossen wird'),
       h('p', { className: 'small muted' }, 'Nur nötig, wenn Waage oder Spulenhalter auch ohne offenes Fenster Daten melden sollen.'))));
   // A field with a wrong value can be on a tab that is hidden.

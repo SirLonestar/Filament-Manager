@@ -7,7 +7,7 @@
 > Features may be missing, change or contain bugs, and much of it has not been tested on real hardware yet. Use at your own risk. Please back up your data regularly.
 
 Manages filament spools, reads and writes OpenPrintTags, and passes material and colour on to PrusaSlicer.
-Everything runs locally on your PC. No installation is needed.
+Your data stays on your PC. The program only goes online to look for updates, and you can turn that off. No installation is needed.
 
 **The program's interface is currently in German only.** This manual therefore quotes the German labels exactly as they appear on screen, followed by an English translation in brackets where they first matter. The [glossary](#glossary-of-the-german-interface) lists the most important ones.
 
@@ -28,6 +28,12 @@ Light or dark appearance: under „Einstellungen“, „Allgemein“. By default
 Your data is stored in `%APPDATA%\FilamentManager`. To back it up, exit the program and copy this folder.
 
 To try it without any hardware: under „Einstellungen“, „Reader und Farbscanner“ (Reader and colour scanner), select the reader „Simulator“.
+
+## Updates
+
+From version 0.6.0 on, the program looks for a new version on GitHub when it starts and once a day, and shows it at the top of the window. „Jetzt aktualisieren“ (Update now) downloads it, checks it, replaces `FilamentManager.exe` and restarts. Your spools and settings are kept. Nothing is downloaded without your click. Under „Einstellungen“, „Allgemein“ you can turn the search off or start it at once.
+
+The program needs write access to its own folder, which it usually lacks in `C:\Program Files`. New firmware for the Filament-Station is installed afterwards as usual under „Einstellungen“, „Filament-Station“.
 
 ## Empty spool weights
 
@@ -116,6 +122,8 @@ go test ./...
 set CGO_ENABLED=0
 go build -trimpath -ldflags "-s -w -H windowsgui" -o FilamentManager.exe .
 ```
+
+For a release: raise `version` in `main.go`, and use the matching tag (`v0.6.0` for `0.6.0`). `FilamentManager.exe` goes into a `FilamentManager-Windows.zip`, which must have exactly that name. The program does not offer pre-releases.
 
 The material list and field names come from OpenPrintTag by Prusa Research (MIT, see `opt/OPENPRINTTAG-LICENSE`).
 

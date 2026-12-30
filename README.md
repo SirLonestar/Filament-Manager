@@ -7,7 +7,7 @@
 > Funktionen können fehlen, sich ändern oder fehlerhaft sein, und vieles ist noch nicht an echter Hardware geprüft. Benutzung auf eigenes Risiko. Bitte sichere deine Daten regelmäßig.
 
 Verwaltet Filamentrollen, liest und schreibt OpenPrintTags und gibt Material und Farbe an PrusaSlicer weiter.
-Alles läuft lokal auf dem PC. Eine Installation ist nicht nötig.
+Deine Daten bleiben auf dem PC. Ins Internet geht das Programm nur für die Suche nach Updates, und die lässt sich abschalten. Eine Installation ist nicht nötig.
 
 ## Download
 
@@ -26,6 +26,12 @@ Helle oder dunkle Darstellung: unter „Einstellungen“, „Allgemein“. Ab We
 Die Daten liegen in `%APPDATA%\FilamentManager`. Für eine Sicherung das Programm beenden und diesen Ordner kopieren.
 
 Ohne Geräte ausprobieren: unter „Einstellungen“, „Reader und Farbscanner“ den Reader „Simulator“ wählen.
+
+## Updates
+
+Ab Version 0.6.0 sucht das Programm beim Start und einmal am Tag auf GitHub nach einer neuen Version und zeigt sie oben im Fenster an. „Jetzt aktualisieren“ lädt sie herunter, prüft sie, tauscht `FilamentManager.exe` aus und startet neu. Rollen und Einstellungen bleiben erhalten. Von selbst wird nichts heruntergeladen. Unter „Einstellungen“, „Allgemein“ lässt sich die Suche abschalten oder sofort starten.
+
+Das Programm braucht dafür Schreibrechte in seinem Ordner. In `C:\Programme` fehlen sie meistens. Eine neue Firmware für die Filament-Station spielst du danach wie gewohnt unter „Einstellungen“, „Filament-Station“ auf.
 
 ## Leergewichte
 
@@ -114,5 +120,7 @@ go test ./...
 set CGO_ENABLED=0
 go build -trimpath -ldflags "-s -w -H windowsgui" -o FilamentManager.exe .
 ```
+
+Für ein Release: `version` in `main.go` erhöhen, das Tag muss dazu passen (`v0.6.0` zu `0.6.0`). `FilamentManager.exe` gehört in eine `FilamentManager-Windows.zip`, die genau so heißen muss. Vorabversionen (Pre-release) bietet das Programm nicht an.
 
 Materialliste und Feldnamen stammen aus OpenPrintTag von Prusa Research (MIT, siehe `opt/OPENPRINTTAG-LICENSE`).

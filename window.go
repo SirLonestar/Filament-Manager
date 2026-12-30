@@ -49,6 +49,17 @@ func (a *App) quitWithWindow() {
 	}
 }
 
+// openMissingWindow waits for the page that was open before an update. It connects again by itself.
+func (a *App) openMissingWindow(url string) {
+	time.Sleep(startTime)
+	a.mu.Lock()
+	seen := a.windows.seen
+	a.mu.Unlock()
+	if !seen {
+		openWindow(url)
+	}
+}
+
 // trackRequests keeps the program from ending while it still works on something.
 func (a *App) trackRequests(next http.Handler) http.Handler {
 	count := func(n int) {

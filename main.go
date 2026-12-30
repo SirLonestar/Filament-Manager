@@ -14,13 +14,24 @@ import (
 	"time"
 )
 
-const version = "0.5.3"
+// A variable only so that a test can build other versions.
+var version = "0.6.0"
 
 func main() {
 	addr := flag.String("addr", "127.0.0.1:8770", "Adresse der Oberfläche, nur auf diesem Rechner")
 	data := flag.String("data", "", "Ordner für die Datenbank")
 	noBrowser := flag.Bool("no-browser", false, "kein Fenster öffnen")
+	updated := flag.Bool("updated", false, "Start nach einem Update, das Fenster ist schon offen")
+	showVersion := flag.Bool("version", false, "Version ausgeben und beenden")
 	flag.Parse()
+	if *showVersion {
+		fmt.Println(version)
+		return
+	}
+	program, err := os.Executable()
+	if err != nil {
+		fatal(err)
+	}
 
 	dir := *data
 	if dir == "" {
@@ -30,7 +41,7 @@ func main() {
 		}
 		dir = filepath.Join(base, "FilamentManager")
 	}
-	dir, err := filepath.Abs(dir)
+	dir, err = filepath.Abs(dir)
 	if err != nil {
 		fatal(err)
 	}
@@ -70,7 +81,11 @@ func main() {
 	}
 	done := make(chan struct{})
 	app.quit = sync.OnceFunc(func() { close(done) })
+	app.program = program
+	app.restartArgs = []string{"-updated", "-addr", *addr, "-data", dir, fmt.Sprintf("-no-browser=%t", *noBrowser)}
 	app.applySettings()
+	go removeOldProgram(program)
+	go app.watchUpdates()
 	go func() {
 		if err := http.Serve(l, app.Handler()); err != nil {
 			log.Print(err)
@@ -78,7 +93,11 @@ func main() {
 	}()
 	log.Printf("Version %s, %s", version, url)
 	if !*noBrowser {
-		openWindow(url)
+		if *updated {
+			go app.openMissingWindow(url)
+		} else {
+			openWindow(url)
+		}
 		go app.quitWithWindow()
 	}
 	<-done

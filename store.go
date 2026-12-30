@@ -99,6 +99,7 @@ type Settings struct {
 	Background     bool   `json:"background"` // keep running without a window
 	SlicerURL      string `json:"slicer_url"`
 	SlicerKey      string `json:"slicer_key"`
+	UpdateCheck    bool   `json:"update_check"` // look for new versions on GitHub
 	Network        bool   `json:"network"`
 	DeviceToken    string `json:"device_token"`
 	TemplateName   string `json:"template_name"`
@@ -349,7 +350,7 @@ func (s *Store) SetTool(t Tool) error {
 }
 
 func (s *Store) Settings() (Settings, error) {
-	st := Settings{ToolCount: 1, Reader: "pcsc", Scanner: true, Station: true, StationTags: true, SlicerURL: "http://127.0.0.1:16193/mcp"}
+	st := Settings{ToolCount: 1, Reader: "pcsc", Scanner: true, Station: true, StationTags: true, UpdateCheck: true, SlicerURL: "http://127.0.0.1:16193/mcp"}
 	var data string
 	err := s.db.QueryRow("SELECT data FROM settings WHERE id = 1").Scan(&data)
 	if errors.Is(err, sql.ErrNoRows) {

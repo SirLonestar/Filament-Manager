@@ -80,6 +80,10 @@ type App struct {
 	showInFolder  func(path string) error
 	watchScanners bool
 	windows       windowState
+	program       string   // path of this program
+	restartArgs   []string // for the start after an update
+	release       *Release // nil when this version is the latest known one
+	updating      bool
 	stationMoved  bool // the address of the station changed since the connection started
 }
 
@@ -278,6 +282,7 @@ func (a *App) Handler() http.Handler {
 	a.reelRoutes(mux)
 	a.printRoutes(mux)
 	a.stationRoutes(mux)
+	a.updateRoutes(mux)
 	a.deviceRoutes(mux, func(h http.HandlerFunc) http.HandlerFunc { return h })
 	return localOnly(a.trackRequests(mux))
 }
@@ -424,7 +429,7 @@ func (a *App) getState(w http.ResponseWriter, r *http.Request) {
 		"station": stationState, "reels": reels, "prints": prints,
 		"version": version, "firmware": station.FirmwareVersion, "spools": spools, "tools": tools, "settings": st, "materials": opt.Materials,
 		"scanner": a.scanner, "last_scan": a.lastScan, "scale": a.scale,
-		"network_error": a.networkError, "addresses": lanAddresses(), "data_dir": a.dataDir,
+		"network_error": a.networkError, "addresses": lanAddresses(), "data_dir": a.dataDir, "release": a.release,
 	}, nil)
 }
 

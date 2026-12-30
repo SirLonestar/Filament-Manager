@@ -98,7 +98,7 @@ details[open] summary { margin-bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 #station details > :not(summary) { margin-top: 10px; }
-#notice:not(:empty) { max-width: 1100px; margin: 0 auto; padding: 20px 24px 0; }
+.notice:not(:empty) { max-width: 1100px; margin: 0 auto; padding: 20px 24px 0; }
 .stack { display: grid; gap: 20px; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); }
 .tabs button { border: 0; background: none; border-radius: 0; padding: 8px 12px; color: var(--muted); flex: none; }
