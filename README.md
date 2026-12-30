@@ -124,3 +124,9 @@ go build -trimpath -ldflags "-s -w -H windowsgui" -o FilamentManager.exe .
 Für ein Release: `version` in `main.go` erhöhen, das Tag muss dazu passen (`v0.6.0` zu `0.6.0`). `FilamentManager.exe` gehört in eine `FilamentManager-Windows.zip`, die genau so heißen muss. Vorabversionen (Pre-release) bietet das Programm nicht an.
 
 Materialliste und Feldnamen stammen aus OpenPrintTag von Prusa Research (MIT, siehe `opt/OPENPRINTTAG-LICENSE`).
+
+## Lizenz
+
+Der Filament-Manager steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE.md). Kurz gesagt: Privat und für andere nicht kommerzielle Zwecke darf ihn jeder benutzen, ändern und weitergeben. Kommerzielle Nutzung ist nicht erlaubt, dazu gehören auch Verkauf und Vermietung. Maßgeblich ist der englische Lizenztext. Die Lizenz ist keine Open-Source-Lizenz, der Quellcode ist aber einsehbar.
+
+Für die verwendeten Bibliotheken gelten deren eigene Lizenzen, gesammelt in [`web/licenses.txt`](web/licenses.txt) und im Programm unter „Einstellungen“, „Allgemein“, „Lizenzen“.
