@@ -1,0 +1,13 @@
+# Gebaute Programme
+*.exe
+*.zip
+/filamentmanager
+
+# PlatformIO
+.pio/
+
+# Daten des Programms (Rollen, Geräteschlüssel)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*

@@ -1,0 +1,349 @@
+[
+ {
+  "key": 0,
+  "abbr": "PLA",
+  "name": "Polylactic Acid",
+  "defaults": {
+   "density": 1.24,
+   "min_print_temperature": 180,
+   "max_print_temperature": 220,
+   "preheat_temperature": 160,
+   "max_bed_temperature": 60,
+   "drying_temperature": 45,
+   "drying_time": 240
+  }
+ },
+ {
+  "key": 1,
+  "abbr": "PETG",
+  "name": "Polyethylene Terephthalate Glycol",
+  "defaults": {
+   "density": 1.27,
+   "min_print_temperature": 220,
+   "max_print_temperature": 250,
+   "preheat_temperature": 170,
+   "min_bed_temperature": 60,
+   "max_bed_temperature": 80,
+   "drying_temperature": 65,
+   "drying_time": 360
+  }
+ },
+ {
+  "key": 2,
+  "abbr": "TPU",
+  "name": "Thermoplastic Polyurethane",
+  "defaults": {
+   "density": 1.21,
+   "min_print_temperature": 210,
+   "max_print_temperature": 240,
+   "preheat_temperature": 160,
+   "min_bed_temperature": 20,
+   "max_bed_temperature": 60,
+   "drying_temperature": 60,
+   "drying_time": 360
+  }
+ },
+ {
+  "key": 3,
+  "abbr": "ABS",
+  "name": "Acrylonitrile Butadiene Styrene",
+  "defaults": {
+   "density": 1.04,
+   "min_print_temperature": 230,
+   "max_print_temperature": 260,
+   "preheat_temperature": 180,
+   "min_bed_temperature": 90,
+   "max_bed_temperature": 110,
+   "drying_temperature": 80,
+   "drying_time": 240
+  }
+ },
+ {
+  "key": 4,
+  "abbr": "ASA",
+  "name": "Acrylonitrile Styrene Acrylate",
+  "defaults": {
+   "density": 1.07,
+   "min_print_temperature": 230,
+   "max_print_temperature": 260,
+   "preheat_temperature": 180,
+   "min_bed_temperature": 90,
+   "max_bed_temperature": 110,
+   "drying_temperature": 80,
+   "drying_time": 240
+  }
+ },
+ {
+  "key": 5,
+  "abbr": "PC",
+  "name": "Polycarbonate",
+  "defaults": {
+   "density": 1.2,
+   "min_print_temperature": 270,
+   "max_print_temperature": 310,
+   "preheat_temperature": 200,
+   "min_bed_temperature": 110,
+   "max_bed_temperature": 130,
+   "drying_temperature": 120,
+   "drying_time": 480
+  }
+ },
+ {
+  "key": 6,
+  "abbr": "PCTG",
+  "name": "Polycyclohexylenedimethylene Terephthalate Glycol",
+  "defaults": {}
+ },
+ {
+  "key": 7,
+  "abbr": "PP",
+  "name": "Polypropylene",
+  "defaults": {
+   "density": 0.9,
+   "min_print_temperature": 220,
+   "max_print_temperature": 250,
+   "preheat_temperature": 150,
+   "min_bed_temperature": 80,
+   "max_bed_temperature": 100,
+   "drying_temperature": 60,
+   "drying_time": 120
+  }
+ },
+ {
+  "key": 8,
+  "abbr": "PA6",
+  "name": "Polyamide 6",
+  "defaults": {}
+ },
+ {
+  "key": 9,
+  "abbr": "PA11",
+  "name": "Polyamide 11",
+  "defaults": {}
+ },
+ {
+  "key": 10,
+  "abbr": "PA12",
+  "name": "Polyamide 12",
+  "defaults": {}
+ },
+ {
+  "key": 42,
+  "abbr": "PA612",
+  "name": "Polyamide 612",
+  "defaults": {}
+ },
+ {
+  "key": 11,
+  "abbr": "PA66",
+  "name": "Polyamide 66",
+  "defaults": {}
+ },
+ {
+  "key": 12,
+  "abbr": "CPE",
+  "name": "Copolyester",
+  "defaults": {}
+ },
+ {
+  "key": 13,
+  "abbr": "TPE",
+  "name": "Thermoplastic Elastomer",
+  "defaults": {}
+ },
+ {
+  "key": 14,
+  "abbr": "HIPS",
+  "name": "High Impact Polystyrene",
+  "defaults": {
+   "density": 1.04,
+   "min_print_temperature": 220,
+   "max_print_temperature": 250,
+   "preheat_temperature": 170,
+   "min_bed_temperature": 80,
+   "max_bed_temperature": 100,
+   "drying_temperature": 70,
+   "drying_time": 240
+  }
+ },
+ {
+  "key": 15,
+  "abbr": "PHA",
+  "name": "Polyhydroxyalkanoate",
+  "defaults": {}
+ },
+ {
+  "key": 16,
+  "abbr": "PET",
+  "name": "Polyethylene Terephthalate",
+  "defaults": {
+   "density": 1.38,
+   "min_print_temperature": 255,
+   "max_print_temperature": 280,
+   "preheat_temperature": 190,
+   "min_bed_temperature": 70,
+   "max_bed_temperature": 90,
+   "drying_temperature": 65,
+   "drying_time": 360
+  }
+ },
+ {
+  "key": 17,
+  "abbr": "PEI",
+  "name": "Polyetherimide",
+  "defaults": {}
+ },
+ {
+  "key": 18,
+  "abbr": "PBT",
+  "name": "Polybutylene Terephthalate",
+  "defaults": {}
+ },
+ {
+  "key": 19,
+  "abbr": "PVB",
+  "name": "Polyvinyl Butyral",
+  "defaults": {
+   "density": 1.1,
+   "min_print_temperature": 200,
+   "max_print_temperature": 225,
+   "preheat_temperature": 160,
+   "min_bed_temperature": 60,
+   "max_bed_temperature": 75,
+   "drying_temperature": 55,
+   "drying_time": 360
+  }
+ },
+ {
+  "key": 20,
+  "abbr": "PVA",
+  "name": "Polyvinyl Alcohol",
+  "defaults": {}
+ },
+ {
+  "key": 21,
+  "abbr": "PEKK",
+  "name": "Polyetherketoneketone",
+  "defaults": {}
+ },
+ {
+  "key": 22,
+  "abbr": "PEEK",
+  "name": "Polyether Ether Ketone",
+  "defaults": {}
+ },
+ {
+  "key": 23,
+  "abbr": "BVOH",
+  "name": "Butenediol Vinyl Alcohol Copolymer",
+  "defaults": {}
+ },
+ {
+  "key": 24,
+  "abbr": "TPC",
+  "name": "Thermoplastic Copolyester",
+  "defaults": {}
+ },
+ {
+  "key": 25,
+  "abbr": "PPS",
+  "name": "Polyphenylene Sulfide",
+  "defaults": {}
+ },
+ {
+  "key": 26,
+  "abbr": "PPSU",
+  "name": "Polyphenylsulfone",
+  "defaults": {}
+ },
+ {
+  "key": 27,
+  "abbr": "PVC",
+  "name": "Polyvinyl Chloride",
+  "defaults": {}
+ },
+ {
+  "key": 28,
+  "abbr": "PEBA",
+  "name": "Polyether Block Amide",
+  "defaults": {}
+ },
+ {
+  "key": 29,
+  "abbr": "PVDF",
+  "name": "Polyvinylidene Fluoride",
+  "defaults": {}
+ },
+ {
+  "key": 30,
+  "abbr": "PPA",
+  "name": "Polyphthalamide",
+  "defaults": {}
+ },
+ {
+  "key": 31,
+  "abbr": "PCL",
+  "name": "Polycaprolactone",
+  "defaults": {}
+ },
+ {
+  "key": 32,
+  "abbr": "PES",
+  "name": "Polyethersulfone",
+  "defaults": {}
+ },
+ {
+  "key": 33,
+  "abbr": "PMMA",
+  "name": "Polymethyl Methacrylate",
+  "defaults": {}
+ },
+ {
+  "key": 34,
+  "abbr": "POM",
+  "name": "Polyoxymethylene",
+  "defaults": {}
+ },
+ {
+  "key": 35,
+  "abbr": "PPE",
+  "name": "Polyphenylene Ether",
+  "defaults": {}
+ },
+ {
+  "key": 36,
+  "abbr": "PS",
+  "name": "Polystyrene",
+  "defaults": {}
+ },
+ {
+  "key": 37,
+  "abbr": "PSU",
+  "name": "Polysulfone",
+  "defaults": {}
+ },
+ {
+  "key": 38,
+  "abbr": "TPI",
+  "name": "Thermoplastic Polyimide",
+  "defaults": {}
+ },
+ {
+  "key": 39,
+  "abbr": "SBS",
+  "name": "Styrene-Butadiene-Styrene",
+  "defaults": {}
+ },
+ {
+  "key": 40,
+  "abbr": "OBC",
+  "name": "Olefin Block Copolymer",
+  "defaults": {}
+ },
+ {
+  "key": 41,
+  "abbr": "EVA",
+  "name": "Ethylene Vinyl Acetate",
+  "defaults": {}
+ }
+]

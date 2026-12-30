@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filament-Manager</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Filament-Manager</h1>
+  <nav>
+    <button data-view="spools">Rollen</button>
+    <button data-view="printer">Drucker</button>
+    <button data-view="settings">Einstellungen</button>
+  </nav>
+  <p id="devices" role="status"></p>
+</header>
+<div id="notice" role="status"></div>
+<main id="main"></main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
