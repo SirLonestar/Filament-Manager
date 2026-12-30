@@ -1,0 +1,48 @@
+# Legt ein Release an, sobald auf main eine Version steht, zu der es noch keines gibt.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Version lesen
+        id: version
+        run: |
+          version=$(sed -nE 's/^var version = "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' main.go)
+          test -n "$version"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          existing=$(gh api "repos/$GH_REPO/releases?per_page=100" --paginate --jq '.[].tag_name')
+          if grep -qxF "v$version" <<< "$existing"; then
+            echo "Release v$version gibt es schon."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Testen
+        if: steps.version.outputs.new
+        run: go vet ./... && go test ./...
+      - name: ZIP bauen
+        if: steps.version.outputs.new
+        run: scripts/pack.sh dist
+      - name: Release anlegen
+        if: steps.version.outputs.new
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release create "$TAG" dist/FilamentManager-Windows.zip \
+            --target "$GITHUB_SHA" --title "Filament-Manager ${TAG#v}" --generate-notes

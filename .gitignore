@@ -11,3 +11,6 @@
 *.db-shm
 *.db-wal
 *.sqlite*
+
+# Ausgabe von scripts/pack.sh
+/dist/

@@ -121,7 +121,7 @@ set CGO_ENABLED=0
 go build -trimpath -ldflags "-s -w -H windowsgui" -o FilamentManager.exe .
 ```
 
-Für ein Release: `version` in `main.go` erhöhen, das Tag muss dazu passen (`v0.6.0` zu `0.6.0`). `FilamentManager.exe` gehört in eine `FilamentManager-Windows.zip`, die genau so heißen muss. Vorabversionen (Pre-release) bietet das Programm nicht an.
+Ein Release entsteht von selbst: `version` in `main.go` erhöhen und die Änderung nach `main` bringen. GitHub Actions testet dann, baut mit `scripts/pack.sh` die `FilamentManager-Windows.zip` und veröffentlicht sie unter dem passenden Tag (`v0.6.0` zu `0.6.0`). Gibt es zu der Version schon ein Release, geschieht nichts. Die Firmware wird nicht neu gebaut, sie liegt fertig in `station/firmware`. Vorabversionen (Pre-release) bietet das Programm nicht an.
 
 Materialliste und Feldnamen stammen aus OpenPrintTag von Prusa Research (MIT, siehe `opt/OPENPRINTTAG-LICENSE`).
 
