@@ -2,6 +2,10 @@
 
 # Filament-Manager
 
+> [!WARNING]
+> **Dieses Projekt ist noch in Entwicklung und in einer sehr frühen Phase.**
+> Funktionen können fehlen, sich ändern oder fehlerhaft sein, und vieles ist noch nicht an echter Hardware geprüft. Benutzung auf eigenes Risiko. Bitte sichere deine Daten regelmäßig.
+
 Verwaltet Filamentrollen, liest und schreibt OpenPrintTags und gibt Material und Farbe an PrusaSlicer weiter.
 Alles läuft lokal auf dem PC. Eine Installation ist nicht nötig.
 

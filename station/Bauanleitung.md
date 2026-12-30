@@ -2,6 +2,10 @@
 
 # Filament-Station bauen
 
+> [!WARNING]
+> **Dieses Projekt ist noch in Entwicklung und in einer sehr frühen Phase.**
+> Funktionen können fehlen, sich ändern oder fehlerhaft sein, und vieles ist noch nicht an echter Hardware geprüft. Benutzung auf eigenes Risiko. Bitte sichere deine Daten regelmäßig.
+
 RFID-Reader, Farbsensor, Waage und Display in einem Gerät für den Filament-Manager. Die Waage ist wahlweise und braucht Firmware 0.2.1 und Filament-Manager 0.4.1 oder neuer.
 
 **Stand:** Das Board erkennt RFID-Reader und Farbsensor. Farbabgleich und Farbmessung funktionieren am echten Gerät, Lesen und Schreiben der Tags sind dort noch nicht bestätigt, die Waage ebenso wenig. Bitte zuerst ohne Gehäuse testen.

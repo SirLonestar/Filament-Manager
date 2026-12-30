@@ -2,6 +2,10 @@
 
 # Filament-Manager
 
+> [!WARNING]
+> **This project is still under development and at a very early stage.**
+> Features may be missing, change or contain bugs, and much of it has not been tested on real hardware yet. Use at your own risk. Please back up your data regularly.
+
 Manages filament spools, reads and writes OpenPrintTags, and passes material and colour on to PrusaSlicer.
 Everything runs locally on your PC. No installation is needed.
 
