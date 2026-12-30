@@ -11,9 +11,15 @@ Everything runs locally on your PC. No installation is needed.
 
 **The program's interface is currently in German only.** This manual therefore quotes the German labels exactly as they appear on screen, followed by an English translation in brackets where they first matter. The [glossary](#glossary-of-the-german-interface) lists the most important ones.
 
+## Download
+
+**[⬇ Download Filament-Manager for Windows (ZIP)](https://github.com/SirLonestar/Filament-Manager/releases/latest/download/FilamentManager-Windows.zip)**
+
+The ZIP contains the ready-to-run program, the manuals and the Filament-Station firmware. All versions are listed under [Releases](https://github.com/SirLonestar/Filament-Manager/releases).
+
 ## Getting started
 
-1. Put `FilamentManager.exe` in a permanent folder and double-click it. The program opens in its own window.
+1. Extract the ZIP, put `FilamentManager.exe` in a permanent folder and double-click it. The program opens in its own window.
 2. The file is not signed, so Windows may show "Windows protected your PC" on first launch. Choose "More info", then "Run anyway".
 3. When you close the window, the program exits after a few seconds. To keep it running in the background, turn that on under „Einstellungen“ (Settings), „Allgemein“ (General). In that case, „Programm beenden“ (Exit program) in the same place shuts it down. When a new version starts, it replaces an older one that is still running.
 

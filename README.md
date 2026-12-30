@@ -9,9 +9,15 @@
 Verwaltet Filamentrollen, liest und schreibt OpenPrintTags und gibt Material und Farbe an PrusaSlicer weiter.
 Alles läuft lokal auf dem PC. Eine Installation ist nicht nötig.
 
+## Download
+
+**[⬇ Filament-Manager für Windows herunterladen (ZIP)](https://github.com/SirLonestar/Filament-Manager/releases/latest/download/FilamentManager-Windows.zip)**
+
+Die ZIP enthält das fertige Programm, die Anleitungen und die Firmware der Filament-Station. Alle Versionen stehen unter [Releases](https://github.com/SirLonestar/Filament-Manager/releases).
+
 ## Starten
 
-1. `FilamentManager.exe` in einen festen Ordner legen und doppelklicken. Das Programm öffnet sich in einem eigenen Fenster.
+1. Die ZIP entpacken, `FilamentManager.exe` in einen festen Ordner legen und doppelklicken. Das Programm öffnet sich in einem eigenen Fenster.
 2. Die Datei ist nicht signiert. Windows zeigt deshalb beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann „Weitere Informationen“ und „Trotzdem ausführen“ wählen.
 3. Wird das Fenster geschlossen, beendet sich das Programm nach wenigen Sekunden. Soll es im Hintergrund weiterlaufen, lässt sich das unter „Einstellungen“, „Allgemein“ einschalten. Dann beendet es „Programm beenden“ an derselben Stelle. Eine neue Version löst eine noch laufende ältere beim Start selbst ab.
 
