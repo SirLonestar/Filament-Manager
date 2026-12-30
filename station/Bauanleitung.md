@@ -1,3 +1,5 @@
+**Deutsch** | [English](Bauanleitung.en.md)
+
 # Filament-Station bauen
 
 RFID-Reader, Farbsensor, Waage und Display in einem Gerät für den Filament-Manager. Die Waage ist wahlweise und braucht Firmware 0.2.1 und Filament-Manager 0.4.1 oder neuer.

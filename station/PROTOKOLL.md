@@ -1,3 +1,5 @@
+**Deutsch** | [English](PROTOKOLL.en.md)
+
 # Protokoll der Filament-Station
 
 JSON-Zeilen, eine Nachricht je Zeile. Über USB mit 115200 Baud, im Netz über TCP-Port 8772 (mDNS-Dienst `_filament-station._tcp`). Zeilen, die kein JSON sind, werden übergangen.

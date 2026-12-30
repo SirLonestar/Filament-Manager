@@ -1,3 +1,5 @@
+**Deutsch** | [English](README.en.md)
+
 # Filament-Manager
 
 Verwaltet Filamentrollen, liest und schreibt OpenPrintTags und gibt Material und Farbe an PrusaSlicer weiter.
@@ -48,7 +50,7 @@ Bisher ist noch keiner dieser Reader mit dem Filament-Manager an echter Hardware
 
 ## Filament-Station (Selbstbau)
 
-RFID-Reader, Farbsensor, Waage und Display in einem Gerät mit ESP32, verbunden per USB oder WLAN. Die Firmware spielt das Programm selbst auf das Board, unter „Einstellungen“, „Filament-Station“. Aufbau und Einrichtung stehen in `Station/Bauanleitung.md` (im Quellcode: Ordner `station`). Solange die Station verbunden ist, liest und schreibt das Programm die Tags dort, egal welcher Reader sonst eingestellt ist. Unter „Einstellungen“ lässt sich das abschalten. Wer nur die Station benutzt, wählt dort unter „Reader und Farbscanner“ den Anschluss „Keiner“.
+RFID-Reader, Farbsensor, Waage und Display in einem Gerät mit ESP32, verbunden per USB oder WLAN. Die Firmware spielt das Programm selbst auf das Board, unter „Einstellungen“, „Filament-Station“. Aufbau und Einrichtung stehen in [`Station/Bauanleitung.md`](station/Bauanleitung.md) (im Quellcode: Ordner `station`). Solange die Station verbunden ist, liest und schreibt das Programm die Tags dort, egal welcher Reader sonst eingestellt ist. Unter „Einstellungen“ lässt sich das abschalten. Wer nur die Station benutzt, wählt dort unter „Reader und Farbscanner“ den Anschluss „Keiner“.
 
 ## Farbscanner BIQU AJAX TD1 und TD1S
 
