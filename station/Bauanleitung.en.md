@@ -2,6 +2,10 @@
 
 # Building the Filament-Station
 
+> [!WARNING]
+> **This project is still under development and at a very early stage.**
+> Features may be missing, change or contain bugs, and much of it has not been tested on real hardware yet. Use at your own risk. Please back up your data regularly.
+
 An RFID reader, colour sensor, scale and display in one device for Filament-Manager. The scale is optional and needs firmware 0.2.1 and Filament-Manager 0.4.1 or later.
 
 **Status:** The board detects the RFID reader and colour sensor. Colour calibration and colour measurement work on the real device. Reading and writing tags has not been confirmed there yet, and neither has the scale. Please test without an enclosure first.
